@@ -110,7 +110,7 @@ class TwoLayerNet(object):
         data_loss = np.sum(correct_logprobs) / N
 
         # L2 regularization
-        reg_loss = 0.5 * reg * (np.sum(W1 * W1) + np.sum(W2 * W2))
+        reg_loss = reg * (np.sum(W1 * W1) + np.sum(W2 * W2))
 
         loss = data_loss + reg_loss
 
@@ -131,7 +131,7 @@ class TwoLayerNet(object):
         dscores /= N
 
         # Gradients for W2 and b2
-        grads['W2'] = np.dot(hidden_layer.T, dscores) + reg * W2
+        grads['W2'] = np.dot(hidden_layer.T, dscores) + 2 * reg * W2
         grads['b2'] = np.sum(dscores, axis=0)
 
         # Backprop into hidden layer
@@ -140,7 +140,7 @@ class TwoLayerNet(object):
         dhidden[hidden_layer <= 0] = 0
 
         # Gradients for W1 and b1
-        grads['W1'] = np.dot(X.T, dhidden) + reg * W1
+        grads['W1'] = np.dot(X.T, dhidden) + 2 * reg * W1
         grads['b1'] = np.sum(dhidden, axis=0)
 
         # *****END OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
